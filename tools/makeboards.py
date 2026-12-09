@@ -139,7 +139,12 @@ def BuildBootW25Q(name):
         print("%s.menu.boot2.%s=%s" % (name, l[1], l[0]))
         print("%s.menu.boot2.%s.build.boot2=%s" % (name, l[1], l[1]))
 
-def BuildUSBStack(name):
+def BuildUSBStack(name, has_usb=True):
+    if not has_usb:
+        print("%s.menu.usbstack.nousb=No USB" % (name))
+        print('%s.menu.usbstack.nousb.build.usbstack_flags=-DNO_USB -DDISABLE_USB_SERIAL "-I{runtime.platform.path}/tools/libpico"' % (name))
+        return
+
     print("%s.menu.usbstack.picosdk=Pico SDK" % (name))
     print('%s.menu.usbstack.picosdk.build.usbstack_flags=' % (name))
     print("%s.menu.usbstack.tinyusb=Adafruit TinyUSB" % (name))
@@ -187,10 +192,15 @@ def BuildIPBTStack(name):
     print('%s.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -D__LWIP_MEMMULT=2' % (name))
 
 
-def BuildUploadMethodMenu(name, ram):
-    for a, b, c, d, e, f in [ ["default", "Default (UF2)", ram, "picoprobe_cmsis_dap.tcl", "uf2conv", "uf2conv-network"],
-                              ["picotool", "Picotool", ram, "picoprobe.tcl", "picotool", None],
-                              ["picoprobe_cmsis_dap", "Picoprobe/Debugprobe (CMSIS-DAP)", ram, "picoprobe_cmsis_dap.tcl", "picoprobe_cmsis_dap", None] ]:
+def BuildUploadMethodMenu(name, ram, has_usb=True):
+    methods = [
+        ("default", "Default (UF2)", ram, "picoprobe_cmsis_dap.tcl", "uf2conv", "uf2conv-network"),
+        ("picotool", "Picotool", ram, "picoprobe.tcl", "picotool", None),
+        ("picoprobe_cmsis_dap", "Picoprobe/Debugprobe (CMSIS-DAP)", ram, "picoprobe_cmsis_dap.tcl", "picoprobe_cmsis_dap", None),
+    ]
+    for a, b, c, d, e, f in methods:
+        if not has_usb and a != "picoprobe_cmsis_dap":
+            continue
         print("%s.menu.uploadmethod.%s=%s" % (name, a, b))
         print("%s.menu.uploadmethod.%s.build.ram_length=%dk" % (name, a, c))
         print("%s.menu.uploadmethod.%s.build.debugscript=%s" % (name, a, d))
@@ -202,7 +212,7 @@ def BuildUploadMethodMenu(name, ram):
         if f != None:
             print("%s.menu.uploadmethod.%s.upload.tool.network=%s" % (name, a, f))
 
-def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, vid, pid, pwr, boarddefine, variant, flashsize, psramsize, boot2, extra, binary_type = "default"):
+def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, vid, pid, pwr, boarddefine, variant, flashsize, psramsize, boot2, extra, binary_type = "default", has_usb=True):
     binary = GetBinaryConfig(binary_type)
     prettyname = vendor_name + " " + product_name
     print()
@@ -234,6 +244,8 @@ def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, 
     main_pid = usb_pids[0]
 
     # Old style VID/PID list for compatibility with older Arduino tools
+    if not has_usb:
+        usb_pids = []
     for i, pid in enumerate(usb_pids):
         print("%s.vid.%d=%s" % (name, i, vid))
         print("%s.pid.%d=%s" % (name, i, pid))
@@ -258,7 +270,7 @@ def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, 
         print("%s.build.uf2family=%s" % (name, "--family rp2040"))
     print("%s.build.variant=%s" % (name, variant))
     print("%s.upload.maximum_size=%d" % (name, flashsize))
-    print("%s.upload.wait_for_upload_port=true" % (name))
+    print("%s.upload.wait_for_upload_port=%s" % (name, str(has_usb).lower()))
     print("%s.upload.erase_cmd=" % (name))
     print("%s.serial.disableDTR=false" % (name))
     print("%s.serial.disableRTS=false" % (name))
@@ -335,7 +347,7 @@ def GetBinaryConfig(binary_type):
         }
     raise Exception("Unknown binary type " + str(binary_type))
 
-def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra = None, board_url = None, binary_type = "default"):
+def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra = None, board_url = None, binary_type = "default", has_usb=True):
     smallfs = [ 0, 64 * 1024, 128 * 1024, 256 * 1024, 512 * 1024 ]
     fssizelist = list(smallfs)
     for i in range(1, flashsizemb):
@@ -351,7 +363,7 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
         opts = "-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32"
     else:
         raise Exception("Unknown board type " + str(chip))
-    BuildHeader(name, chip, tup, opts, vendor_name, product_name, vid, pid, pwr, boarddefine, name, flashsizemb * 1024 * 1024, psramsize, boot2, extra, binary_type)
+    BuildHeader(name, chip, tup, opts, vendor_name, product_name, vid, pid, pwr, boarddefine, name, flashsizemb * 1024 * 1024, psramsize, boot2, extra, binary_type, has_usb)
     if (name == "generic") or (name == "generic_rp2350") or (name == "vccgnd_yd_rp2040"):
         smfs =  [ 0, 64 * 1024, 128 * 1024, 256 * 1024, 512 * 1024 ]
         BuildFlashMenu(name, chip, 2*1024*1024, [*smallfs, 1024 * 1024])
@@ -402,7 +414,7 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
     BuildExceptions(name)
     BuildDebugPort(name)
     BuildDebugLevel(name)
-    BuildUSBStack(name)
+    BuildUSBStack(name, has_usb)
     if name in ["rpipicow", "rpipico2w", "pimoroni_pico_plus_2w", "sparkfun_thingplusrp2350"]:
         BuildCountry(name)
     BuildIPBTStack(name)
@@ -411,16 +423,16 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
     elif name.startswith("adafruit") and "w25q080" in boot2:
         BuildBootW25Q(name)
     if chip == "rp2040":
-        BuildUploadMethodMenu(name, 256)
+        BuildUploadMethodMenu(name, 256, has_usb)
     else:
-        BuildUploadMethodMenu(name, 512)
-    MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url, binary_type)
+        BuildUploadMethodMenu(name, 512, has_usb)
+    MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url, binary_type, has_usb)
     global pkgjson
     thisbrd = {}
     thisbrd['name'] = "%s %s" % (vendor_name, product_name)
     pkgjson['packages'][0]['platforms'][0]['boards'].append(thisbrd)
 
-def MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url, binary_type = "default"):
+def MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url, binary_type = "default", has_usb=True):
     # TODO FIX: Use the same expanded PID list as in BuildHeader above?
     if isinstance(pid, list):
         pid = pid[0]
@@ -502,6 +514,16 @@ def MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddef
     "url": board_url or 'https://www.raspberrypi.org/products/raspberry-pi-pico/',
     "vendor": vendor_name,
     }
+    if not has_usb:
+        del j["build"]["hwids"]
+        j["build"]["extra_flags"] = j["build"]["extra_flags"].rstrip() + " -DPIO_FRAMEWORK_ARDUINO_NO_USB"
+        j["upload"].update({
+            "require_upload_port": False,
+            "native_usb": False,
+            "use_1200bps_touch": False,
+            "protocol": "cmsis-dap",
+            "protocols": ["blackmagic", "cmsis-dap", "jlink", "raspberrypi-swd", "picoprobe"],
+        })
     # add nonzero PSRAM sizes of known boards (can still be overwritten in platformio.ini)
     if (psramsize != 0) and (name != "generic_rp2350"):
         j["upload"]["psram_length"] = psramsize * 1024 * 1024
@@ -560,6 +582,9 @@ MakeBoard("adafruit_fruitjam", "rp2350", "Adafruit", "Fruit Jam RP2350", "0x239a
 # AI6YM
 MakeBoard("ai6ym_picofox", "rp2040", "AI6YM", "PicoFox", "0x2e8a", "0x000a", 250, "AI6YM_PICOFOX", 16, 0, "boot2_w25q080_2_padded_checksum")
 MakeBoard("ai6ym_foxsniffer", "rp2350", "AI6YM", "FoxSniffer", "0x2e8a", "0x000f", 250, "AI6YM_FOXSNIFFER", 2, 0, "none", binary_type = "copy_to_ram")
+# Primary USB uses the Generic RP2350 VID/PID for prototype builds.
+MakeBoard("ai6ym_t42_primary", "rp2350", "AI6YM", "T42 Mini Primary", "0x2e8a", "0xf00f", 250, "AI6YM_T42_PRIMARY", 2, 8, "none")
+MakeBoard("ai6ym_t42_secondary", "rp2350", "AI6YM", "T42 Mini Secondary", "0x2e8a", "0xf00f", 0, "AI6YM_T42_SECONDARY", 2, 8, "none", has_usb=False)
 
 # Amken
 MakeBoard("amken_bunny", "rp2040","Amken","BunnyBoard","0x2770",["0x7303"],250,"AMKEN_BB",128,0,"boot2_w25q128jvxq_4_padded_checksum","","https://www.amken3d.com")

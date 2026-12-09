@@ -7828,6 +7828,424 @@ ai6ym_foxsniffer.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool=picoprobe_cms
 ai6ym_foxsniffer.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cmsis_dap
 
 # -----------------------------------
+# AI6YM T42 Mini Primary
+# -----------------------------------
+ai6ym_t42_primary.name=AI6YM T42 Mini Primary
+ai6ym_t42_primary.vid.0=0x2e8a
+ai6ym_t42_primary.pid.0=0xf00f
+ai6ym_t42_primary.vid.1=0x2e8a
+ai6ym_t42_primary.pid.1=0xf10f
+ai6ym_t42_primary.upload_port.0.vid=0x2e8a
+ai6ym_t42_primary.upload_port.0.pid=0xf00f
+ai6ym_t42_primary.upload_port.1.vid=0x2e8a
+ai6ym_t42_primary.upload_port.1.pid=0xf10f
+ai6ym_t42_primary.build.usbvid=-DUSBD_VID=0x2e8a
+ai6ym_t42_primary.build.usbpid=-DUSBD_PID=0xf00f
+ai6ym_t42_primary.build.usbpwr=-DUSBD_MAX_POWER_MA=250
+ai6ym_t42_primary.build.board=AI6YM_T42_PRIMARY
+ai6ym_t42_primary.build.variant=ai6ym_t42_primary
+ai6ym_t42_primary.upload.maximum_size=2097152
+ai6ym_t42_primary.upload.wait_for_upload_port=true
+ai6ym_t42_primary.upload.erase_cmd=
+ai6ym_t42_primary.serial.disableDTR=false
+ai6ym_t42_primary.serial.disableRTS=false
+ai6ym_t42_primary.build.f_cpu=125000000
+ai6ym_t42_primary.build.led=
+ai6ym_t42_primary.build.core=rp2040
+ai6ym_t42_primary.build.ldscript=memmap_default.ld
+ai6ym_t42_primary.build.boot2=none
+ai6ym_t42_primary.build.usb_manufacturer="AI6YM"
+ai6ym_t42_primary.build.usb_product="T42 Mini Primary"
+ai6ym_t42_primary.build.psram_length=0x800000
+ai6ym_t42_primary.menu.flash.2097152_0=2MB (no FS)
+ai6ym_t42_primary.menu.flash.2097152_0.upload.maximum_size=2088960
+ai6ym_t42_primary.menu.flash.2097152_0.build.flash_total=2097152
+ai6ym_t42_primary.menu.flash.2097152_0.build.flash_length=2088960
+ai6ym_t42_primary.menu.flash.2097152_0.build.eeprom_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_0.build.fs_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_0.build.fs_end=270524416
+ai6ym_t42_primary.menu.flash.2097152_65536=2MB (Sketch: 1984KB, FS: 64KB)
+ai6ym_t42_primary.menu.flash.2097152_65536.upload.maximum_size=2023424
+ai6ym_t42_primary.menu.flash.2097152_65536.build.flash_total=2097152
+ai6ym_t42_primary.menu.flash.2097152_65536.build.flash_length=2023424
+ai6ym_t42_primary.menu.flash.2097152_65536.build.eeprom_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_65536.build.fs_start=270458880
+ai6ym_t42_primary.menu.flash.2097152_65536.build.fs_end=270524416
+ai6ym_t42_primary.menu.flash.2097152_131072=2MB (Sketch: 1920KB, FS: 128KB)
+ai6ym_t42_primary.menu.flash.2097152_131072.upload.maximum_size=1957888
+ai6ym_t42_primary.menu.flash.2097152_131072.build.flash_total=2097152
+ai6ym_t42_primary.menu.flash.2097152_131072.build.flash_length=1957888
+ai6ym_t42_primary.menu.flash.2097152_131072.build.eeprom_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_131072.build.fs_start=270393344
+ai6ym_t42_primary.menu.flash.2097152_131072.build.fs_end=270524416
+ai6ym_t42_primary.menu.flash.2097152_262144=2MB (Sketch: 1792KB, FS: 256KB)
+ai6ym_t42_primary.menu.flash.2097152_262144.upload.maximum_size=1826816
+ai6ym_t42_primary.menu.flash.2097152_262144.build.flash_total=2097152
+ai6ym_t42_primary.menu.flash.2097152_262144.build.flash_length=1826816
+ai6ym_t42_primary.menu.flash.2097152_262144.build.eeprom_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_262144.build.fs_start=270262272
+ai6ym_t42_primary.menu.flash.2097152_262144.build.fs_end=270524416
+ai6ym_t42_primary.menu.flash.2097152_524288=2MB (Sketch: 1536KB, FS: 512KB)
+ai6ym_t42_primary.menu.flash.2097152_524288.upload.maximum_size=1564672
+ai6ym_t42_primary.menu.flash.2097152_524288.build.flash_total=2097152
+ai6ym_t42_primary.menu.flash.2097152_524288.build.flash_length=1564672
+ai6ym_t42_primary.menu.flash.2097152_524288.build.eeprom_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_524288.build.fs_start=270000128
+ai6ym_t42_primary.menu.flash.2097152_524288.build.fs_end=270524416
+ai6ym_t42_primary.menu.flash.2097152_1048576=2MB (Sketch: 1MB, FS: 1MB)
+ai6ym_t42_primary.menu.flash.2097152_1048576.upload.maximum_size=1040384
+ai6ym_t42_primary.menu.flash.2097152_1048576.build.flash_total=2097152
+ai6ym_t42_primary.menu.flash.2097152_1048576.build.flash_length=1040384
+ai6ym_t42_primary.menu.flash.2097152_1048576.build.eeprom_start=270524416
+ai6ym_t42_primary.menu.flash.2097152_1048576.build.fs_start=269475840
+ai6ym_t42_primary.menu.flash.2097152_1048576.build.fs_end=270524416
+ai6ym_t42_primary.menu.arch.arm=ARM
+ai6ym_t42_primary.menu.arch.arm.build.chip=rp2350
+ai6ym_t42_primary.menu.arch.arm.build.toolchain=arm-none-eabi
+ai6ym_t42_primary.menu.arch.arm.build.toolchainpkg=pqt-gcc
+ai6ym_t42_primary.menu.arch.arm.build.toolchainopts=-mcpu=cortex-m33 -mthumb -march=armv8-m.main+fp+dsp -mfloat-abi=softfp -mcmse
+ai6ym_t42_primary.menu.arch.arm.build.uf2family=--family rp2350-arm-s --abs-block
+ai6ym_t42_primary.menu.arch.arm.build.mcu=cortex-m33
+ai6ym_t42_primary.menu.arch.riscv=RISC-V
+ai6ym_t42_primary.menu.arch.riscv.build.chip=rp2350-riscv
+ai6ym_t42_primary.menu.arch.riscv.build.toolchain=riscv32-unknown-elf
+ai6ym_t42_primary.menu.arch.riscv.build.toolchainpkg=pqt-gcc-riscv
+ai6ym_t42_primary.menu.arch.riscv.build.toolchainopts=-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32
+ai6ym_t42_primary.menu.arch.riscv.build.uf2family=--family rp2350-riscv --abs-block
+ai6ym_t42_primary.menu.arch.riscv.build.mcu=rv32imac
+ai6ym_t42_primary.menu.freq.150=150 MHz
+ai6ym_t42_primary.menu.freq.150.build.f_cpu=150000000L
+ai6ym_t42_primary.menu.freq.50=50 MHz
+ai6ym_t42_primary.menu.freq.50.build.f_cpu=50000000L
+ai6ym_t42_primary.menu.freq.100=100 MHz
+ai6ym_t42_primary.menu.freq.100.build.f_cpu=100000000L
+ai6ym_t42_primary.menu.freq.120=120 MHz
+ai6ym_t42_primary.menu.freq.120.build.f_cpu=120000000L
+ai6ym_t42_primary.menu.freq.125=125 MHz
+ai6ym_t42_primary.menu.freq.125.build.f_cpu=125000000L
+ai6ym_t42_primary.menu.freq.128=128 MHz
+ai6ym_t42_primary.menu.freq.128.build.f_cpu=128000000L
+ai6ym_t42_primary.menu.freq.133=133 MHz
+ai6ym_t42_primary.menu.freq.133.build.f_cpu=133000000L
+ai6ym_t42_primary.menu.freq.176=176 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.176.build.f_cpu=176000000L
+ai6ym_t42_primary.menu.freq.200=200 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.200.build.f_cpu=200000000L
+ai6ym_t42_primary.menu.freq.225=225 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.225.build.f_cpu=225000000L
+ai6ym_t42_primary.menu.freq.240=240 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.240.build.f_cpu=240000000L
+ai6ym_t42_primary.menu.freq.250=250 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.250.build.f_cpu=250000000L
+ai6ym_t42_primary.menu.freq.276=276 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.276.build.f_cpu=276000000L
+ai6ym_t42_primary.menu.freq.300=300 MHz (Overclock)
+ai6ym_t42_primary.menu.freq.300.build.f_cpu=300000000L
+ai6ym_t42_primary.menu.opt.Small=Small (-Os) (standard)
+ai6ym_t42_primary.menu.opt.Small.build.flags.optimize=-Os
+ai6ym_t42_primary.menu.opt.Optimize=Optimize (-O)
+ai6ym_t42_primary.menu.opt.Optimize.build.flags.optimize=-O
+ai6ym_t42_primary.menu.opt.Optimize2=Optimize More (-O2)
+ai6ym_t42_primary.menu.opt.Optimize2.build.flags.optimize=-O2
+ai6ym_t42_primary.menu.opt.Optimize3=Optimize Even More (-O3)
+ai6ym_t42_primary.menu.opt.Optimize3.build.flags.optimize=-O3
+ai6ym_t42_primary.menu.opt.Fast=Fast (-Ofast) (maybe slower)
+ai6ym_t42_primary.menu.opt.Fast.build.flags.optimize=-Ofast
+ai6ym_t42_primary.menu.opt.Debug=Debug (-Og)
+ai6ym_t42_primary.menu.opt.Debug.build.flags.optimize=-Og
+ai6ym_t42_primary.menu.opt.Disabled=Disabled (-O0)
+ai6ym_t42_primary.menu.opt.Disabled.build.flags.optimize=-O0
+ai6ym_t42_primary.menu.profile.Disabled=Disabled
+ai6ym_t42_primary.menu.profile.Disabled.build.flags.profile=
+ai6ym_t42_primary.menu.profile.Enabled=Enabled
+ai6ym_t42_primary.menu.profile.Enabled.build.flags.profile=-pg -D__PROFILE
+ai6ym_t42_primary.menu.rtti.Disabled=Disabled
+ai6ym_t42_primary.menu.rtti.Disabled.build.flags.rtti=-fno-rtti
+ai6ym_t42_primary.menu.rtti.Enabled=Enabled
+ai6ym_t42_primary.menu.rtti.Enabled.build.flags.rtti=
+ai6ym_t42_primary.menu.stackprotect.Disabled=Disabled
+ai6ym_t42_primary.menu.stackprotect.Disabled.build.flags.stackprotect=
+ai6ym_t42_primary.menu.stackprotect.Enabled=Enabled
+ai6ym_t42_primary.menu.stackprotect.Enabled.build.flags.stackprotect=-fstack-protector-all
+ai6ym_t42_primary.menu.exceptions.Disabled=Disabled
+ai6ym_t42_primary.menu.exceptions.Disabled.build.flags.exceptions=-fno-exceptions
+ai6ym_t42_primary.menu.exceptions.Disabled.build.flags.libstdcpp=-lstdc++
+ai6ym_t42_primary.menu.exceptions.Enabled=Enabled
+ai6ym_t42_primary.menu.exceptions.Enabled.build.flags.exceptions=-fexceptions
+ai6ym_t42_primary.menu.exceptions.Enabled.build.flags.libstdcpp=-lstdc++-exc
+ai6ym_t42_primary.menu.dbgport.Disabled=Disabled
+ai6ym_t42_primary.menu.dbgport.Disabled.build.debug_port=
+ai6ym_t42_primary.menu.dbgport.Serial=Serial
+ai6ym_t42_primary.menu.dbgport.Serial.build.debug_port=-DDEBUG_RP2040_PORT=Serial
+ai6ym_t42_primary.menu.dbgport.Serial1=Serial1
+ai6ym_t42_primary.menu.dbgport.Serial1.build.debug_port=-DDEBUG_RP2040_PORT=Serial1
+ai6ym_t42_primary.menu.dbgport.Serial2=Serial2
+ai6ym_t42_primary.menu.dbgport.Serial2.build.debug_port=-DDEBUG_RP2040_PORT=Serial2
+ai6ym_t42_primary.menu.dbgport.SerialSemi=SerialSemi
+ai6ym_t42_primary.menu.dbgport.SerialSemi.build.debug_port=-DDEBUG_RP2040_PORT=SerialSemi
+ai6ym_t42_primary.menu.dbglvl.None=None
+ai6ym_t42_primary.menu.dbglvl.None.build.debug_level=
+ai6ym_t42_primary.menu.dbglvl.Core=Core
+ai6ym_t42_primary.menu.dbglvl.Core.build.debug_level=-DDEBUG_RP2040_CORE
+ai6ym_t42_primary.menu.dbglvl.SPI=SPI
+ai6ym_t42_primary.menu.dbglvl.SPI.build.debug_level=-DDEBUG_RP2040_SPI
+ai6ym_t42_primary.menu.dbglvl.Wire=Wire
+ai6ym_t42_primary.menu.dbglvl.Wire.build.debug_level=-DDEBUG_RP2040_WIRE
+ai6ym_t42_primary.menu.dbglvl.Bluetooth=Bluetooth
+ai6ym_t42_primary.menu.dbglvl.Bluetooth.build.debug_level=-DDEBUG_RP2040_BLUETOOTH
+ai6ym_t42_primary.menu.dbglvl.All=All
+ai6ym_t42_primary.menu.dbglvl.All.build.debug_level=-DDEBUG_RP2040_WIRE -DDEBUG_RP2040_SPI -DDEBUG_RP2040_CORE -DDEBUG_RP2040_BLUETOOTH
+ai6ym_t42_primary.menu.dbglvl.NDEBUG=NDEBUG
+ai6ym_t42_primary.menu.dbglvl.NDEBUG.build.debug_level=-DNDEBUG
+ai6ym_t42_primary.menu.usbstack.picosdk=Pico SDK
+ai6ym_t42_primary.menu.usbstack.picosdk.build.usbstack_flags=
+ai6ym_t42_primary.menu.usbstack.tinyusb=Adafruit TinyUSB
+ai6ym_t42_primary.menu.usbstack.tinyusb.build.usbstack_flags=-DUSE_TINYUSB "-I{runtime.platform.path}/libraries/Adafruit_TinyUSB_Arduino/src/arduino"
+ai6ym_t42_primary.menu.usbstack.tinyusb_host=Adafruit TinyUSB Host (native)
+ai6ym_t42_primary.menu.usbstack.tinyusb_host.build.usbstack_flags=-DUSE_TINYUSB -DUSE_TINYUSB_HOST "-I{runtime.platform.path}/libraries/Adafruit_TinyUSB_Arduino/src/arduino"
+ai6ym_t42_primary.menu.usbstack.nousb=No USB
+ai6ym_t42_primary.menu.usbstack.nousb.build.usbstack_flags="-DNO_USB -DDISABLE_USB_SERIAL -I{runtime.platform.path}/tools/libpico"
+ai6ym_t42_primary.menu.ipbtstack.ipv4only=IPv4 Only
+ai6ym_t42_primary.menu.ipbtstack.ipv4only.build.libpicow=libipv4.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4only.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6=IPv4 + IPv6
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6.build.libpicow=libipv4-ipv6.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1
+ai6ym_t42_primary.menu.ipbtstack.ipv4btcble=IPv4 + Bluetooth
+ai6ym_t42_primary.menu.ipbtstack.ipv4btcble.build.libpicow=libipv4-bt.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4btcble.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6btcble=IPv4 + IPv6 + Bluetooth
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6btcble.build.libpicow=libipv4-ipv6-bt.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6btcble.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1
+ai6ym_t42_primary.menu.ipbtstack.ipv4onlybig=IPv4 Only - 32K
+ai6ym_t42_primary.menu.ipbtstack.ipv4onlybig.build.libpicow=libipv4-big.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4onlybig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6big=IPv4 + IPv6 - 32K
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6big.build.libpicow=libipv4-ipv6-big.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6big.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_primary.menu.ipbtstack.ipv4btcblebig=IPv4 + Bluetooth - 32K
+ai6ym_t42_primary.menu.ipbtstack.ipv4btcblebig.build.libpicow=libipv4-bt-big.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=libipv4-ipv6-bt-big.a
+ai6ym_t42_primary.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_primary.menu.uploadmethod.default=Default (UF2)
+ai6ym_t42_primary.menu.uploadmethod.default.build.ram_length=512k
+ai6ym_t42_primary.menu.uploadmethod.default.build.debugscript=picoprobe_cmsis_dap.tcl
+ai6ym_t42_primary.menu.uploadmethod.default.upload.maximum_data_size=524288
+ai6ym_t42_primary.menu.uploadmethod.default.upload.tool=uf2conv
+ai6ym_t42_primary.menu.uploadmethod.default.upload.tool.default=uf2conv
+ai6ym_t42_primary.menu.uploadmethod.default.upload.tool.network=uf2conv-network
+ai6ym_t42_primary.menu.uploadmethod.picotool=Picotool
+ai6ym_t42_primary.menu.uploadmethod.picotool.build.ram_length=512k
+ai6ym_t42_primary.menu.uploadmethod.picotool.build.debugscript=picoprobe.tcl
+ai6ym_t42_primary.menu.uploadmethod.picotool.build.picodebugflags=-DENABLE_PICOTOOL_USB
+ai6ym_t42_primary.menu.uploadmethod.picotool.upload.maximum_data_size=524288
+ai6ym_t42_primary.menu.uploadmethod.picotool.upload.tool=picotool
+ai6ym_t42_primary.menu.uploadmethod.picotool.upload.tool.default=picotool
+ai6ym_t42_primary.menu.uploadmethod.picoprobe_cmsis_dap=Picoprobe/Debugprobe (CMSIS-DAP)
+ai6ym_t42_primary.menu.uploadmethod.picoprobe_cmsis_dap.build.ram_length=512k
+ai6ym_t42_primary.menu.uploadmethod.picoprobe_cmsis_dap.build.debugscript=picoprobe_cmsis_dap.tcl
+ai6ym_t42_primary.menu.uploadmethod.picoprobe_cmsis_dap.upload.maximum_data_size=524288
+ai6ym_t42_primary.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool=picoprobe_cmsis_dap
+ai6ym_t42_primary.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cmsis_dap
+
+# -----------------------------------
+# AI6YM T42 Mini Secondary
+# -----------------------------------
+ai6ym_t42_secondary.name=AI6YM T42 Mini Secondary
+ai6ym_t42_secondary.build.usbvid=-DUSBD_VID=0x2e8a
+ai6ym_t42_secondary.build.usbpid=-DUSBD_PID=0xf00f
+ai6ym_t42_secondary.build.usbpwr=-DUSBD_MAX_POWER_MA=0
+ai6ym_t42_secondary.build.board=AI6YM_T42_SECONDARY
+ai6ym_t42_secondary.build.variant=ai6ym_t42_secondary
+ai6ym_t42_secondary.upload.maximum_size=2097152
+ai6ym_t42_secondary.upload.wait_for_upload_port=false
+ai6ym_t42_secondary.upload.erase_cmd=
+ai6ym_t42_secondary.serial.disableDTR=false
+ai6ym_t42_secondary.serial.disableRTS=false
+ai6ym_t42_secondary.build.f_cpu=125000000
+ai6ym_t42_secondary.build.led=
+ai6ym_t42_secondary.build.core=rp2040
+ai6ym_t42_secondary.build.ldscript=memmap_default.ld
+ai6ym_t42_secondary.build.boot2=none
+ai6ym_t42_secondary.build.usb_manufacturer="AI6YM"
+ai6ym_t42_secondary.build.usb_product="T42 Mini Secondary"
+ai6ym_t42_secondary.build.psram_length=0x800000
+ai6ym_t42_secondary.menu.flash.2097152_0=2MB (no FS)
+ai6ym_t42_secondary.menu.flash.2097152_0.upload.maximum_size=2088960
+ai6ym_t42_secondary.menu.flash.2097152_0.build.flash_total=2097152
+ai6ym_t42_secondary.menu.flash.2097152_0.build.flash_length=2088960
+ai6ym_t42_secondary.menu.flash.2097152_0.build.eeprom_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_0.build.fs_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_0.build.fs_end=270524416
+ai6ym_t42_secondary.menu.flash.2097152_65536=2MB (Sketch: 1984KB, FS: 64KB)
+ai6ym_t42_secondary.menu.flash.2097152_65536.upload.maximum_size=2023424
+ai6ym_t42_secondary.menu.flash.2097152_65536.build.flash_total=2097152
+ai6ym_t42_secondary.menu.flash.2097152_65536.build.flash_length=2023424
+ai6ym_t42_secondary.menu.flash.2097152_65536.build.eeprom_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_65536.build.fs_start=270458880
+ai6ym_t42_secondary.menu.flash.2097152_65536.build.fs_end=270524416
+ai6ym_t42_secondary.menu.flash.2097152_131072=2MB (Sketch: 1920KB, FS: 128KB)
+ai6ym_t42_secondary.menu.flash.2097152_131072.upload.maximum_size=1957888
+ai6ym_t42_secondary.menu.flash.2097152_131072.build.flash_total=2097152
+ai6ym_t42_secondary.menu.flash.2097152_131072.build.flash_length=1957888
+ai6ym_t42_secondary.menu.flash.2097152_131072.build.eeprom_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_131072.build.fs_start=270393344
+ai6ym_t42_secondary.menu.flash.2097152_131072.build.fs_end=270524416
+ai6ym_t42_secondary.menu.flash.2097152_262144=2MB (Sketch: 1792KB, FS: 256KB)
+ai6ym_t42_secondary.menu.flash.2097152_262144.upload.maximum_size=1826816
+ai6ym_t42_secondary.menu.flash.2097152_262144.build.flash_total=2097152
+ai6ym_t42_secondary.menu.flash.2097152_262144.build.flash_length=1826816
+ai6ym_t42_secondary.menu.flash.2097152_262144.build.eeprom_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_262144.build.fs_start=270262272
+ai6ym_t42_secondary.menu.flash.2097152_262144.build.fs_end=270524416
+ai6ym_t42_secondary.menu.flash.2097152_524288=2MB (Sketch: 1536KB, FS: 512KB)
+ai6ym_t42_secondary.menu.flash.2097152_524288.upload.maximum_size=1564672
+ai6ym_t42_secondary.menu.flash.2097152_524288.build.flash_total=2097152
+ai6ym_t42_secondary.menu.flash.2097152_524288.build.flash_length=1564672
+ai6ym_t42_secondary.menu.flash.2097152_524288.build.eeprom_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_524288.build.fs_start=270000128
+ai6ym_t42_secondary.menu.flash.2097152_524288.build.fs_end=270524416
+ai6ym_t42_secondary.menu.flash.2097152_1048576=2MB (Sketch: 1MB, FS: 1MB)
+ai6ym_t42_secondary.menu.flash.2097152_1048576.upload.maximum_size=1040384
+ai6ym_t42_secondary.menu.flash.2097152_1048576.build.flash_total=2097152
+ai6ym_t42_secondary.menu.flash.2097152_1048576.build.flash_length=1040384
+ai6ym_t42_secondary.menu.flash.2097152_1048576.build.eeprom_start=270524416
+ai6ym_t42_secondary.menu.flash.2097152_1048576.build.fs_start=269475840
+ai6ym_t42_secondary.menu.flash.2097152_1048576.build.fs_end=270524416
+ai6ym_t42_secondary.menu.arch.arm=ARM
+ai6ym_t42_secondary.menu.arch.arm.build.chip=rp2350
+ai6ym_t42_secondary.menu.arch.arm.build.toolchain=arm-none-eabi
+ai6ym_t42_secondary.menu.arch.arm.build.toolchainpkg=pqt-gcc
+ai6ym_t42_secondary.menu.arch.arm.build.toolchainopts=-mcpu=cortex-m33 -mthumb -march=armv8-m.main+fp+dsp -mfloat-abi=softfp -mcmse
+ai6ym_t42_secondary.menu.arch.arm.build.uf2family=--family rp2350-arm-s --abs-block
+ai6ym_t42_secondary.menu.arch.arm.build.mcu=cortex-m33
+ai6ym_t42_secondary.menu.arch.riscv=RISC-V
+ai6ym_t42_secondary.menu.arch.riscv.build.chip=rp2350-riscv
+ai6ym_t42_secondary.menu.arch.riscv.build.toolchain=riscv32-unknown-elf
+ai6ym_t42_secondary.menu.arch.riscv.build.toolchainpkg=pqt-gcc-riscv
+ai6ym_t42_secondary.menu.arch.riscv.build.toolchainopts=-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32
+ai6ym_t42_secondary.menu.arch.riscv.build.uf2family=--family rp2350-riscv --abs-block
+ai6ym_t42_secondary.menu.arch.riscv.build.mcu=rv32imac
+ai6ym_t42_secondary.menu.freq.150=150 MHz
+ai6ym_t42_secondary.menu.freq.150.build.f_cpu=150000000L
+ai6ym_t42_secondary.menu.freq.50=50 MHz
+ai6ym_t42_secondary.menu.freq.50.build.f_cpu=50000000L
+ai6ym_t42_secondary.menu.freq.100=100 MHz
+ai6ym_t42_secondary.menu.freq.100.build.f_cpu=100000000L
+ai6ym_t42_secondary.menu.freq.120=120 MHz
+ai6ym_t42_secondary.menu.freq.120.build.f_cpu=120000000L
+ai6ym_t42_secondary.menu.freq.125=125 MHz
+ai6ym_t42_secondary.menu.freq.125.build.f_cpu=125000000L
+ai6ym_t42_secondary.menu.freq.128=128 MHz
+ai6ym_t42_secondary.menu.freq.128.build.f_cpu=128000000L
+ai6ym_t42_secondary.menu.freq.133=133 MHz
+ai6ym_t42_secondary.menu.freq.133.build.f_cpu=133000000L
+ai6ym_t42_secondary.menu.freq.176=176 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.176.build.f_cpu=176000000L
+ai6ym_t42_secondary.menu.freq.200=200 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.200.build.f_cpu=200000000L
+ai6ym_t42_secondary.menu.freq.225=225 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.225.build.f_cpu=225000000L
+ai6ym_t42_secondary.menu.freq.240=240 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.240.build.f_cpu=240000000L
+ai6ym_t42_secondary.menu.freq.250=250 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.250.build.f_cpu=250000000L
+ai6ym_t42_secondary.menu.freq.276=276 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.276.build.f_cpu=276000000L
+ai6ym_t42_secondary.menu.freq.300=300 MHz (Overclock)
+ai6ym_t42_secondary.menu.freq.300.build.f_cpu=300000000L
+ai6ym_t42_secondary.menu.opt.Small=Small (-Os) (standard)
+ai6ym_t42_secondary.menu.opt.Small.build.flags.optimize=-Os
+ai6ym_t42_secondary.menu.opt.Optimize=Optimize (-O)
+ai6ym_t42_secondary.menu.opt.Optimize.build.flags.optimize=-O
+ai6ym_t42_secondary.menu.opt.Optimize2=Optimize More (-O2)
+ai6ym_t42_secondary.menu.opt.Optimize2.build.flags.optimize=-O2
+ai6ym_t42_secondary.menu.opt.Optimize3=Optimize Even More (-O3)
+ai6ym_t42_secondary.menu.opt.Optimize3.build.flags.optimize=-O3
+ai6ym_t42_secondary.menu.opt.Fast=Fast (-Ofast) (maybe slower)
+ai6ym_t42_secondary.menu.opt.Fast.build.flags.optimize=-Ofast
+ai6ym_t42_secondary.menu.opt.Debug=Debug (-Og)
+ai6ym_t42_secondary.menu.opt.Debug.build.flags.optimize=-Og
+ai6ym_t42_secondary.menu.opt.Disabled=Disabled (-O0)
+ai6ym_t42_secondary.menu.opt.Disabled.build.flags.optimize=-O0
+ai6ym_t42_secondary.menu.profile.Disabled=Disabled
+ai6ym_t42_secondary.menu.profile.Disabled.build.flags.profile=
+ai6ym_t42_secondary.menu.profile.Enabled=Enabled
+ai6ym_t42_secondary.menu.profile.Enabled.build.flags.profile=-pg -D__PROFILE
+ai6ym_t42_secondary.menu.rtti.Disabled=Disabled
+ai6ym_t42_secondary.menu.rtti.Disabled.build.flags.rtti=-fno-rtti
+ai6ym_t42_secondary.menu.rtti.Enabled=Enabled
+ai6ym_t42_secondary.menu.rtti.Enabled.build.flags.rtti=
+ai6ym_t42_secondary.menu.stackprotect.Disabled=Disabled
+ai6ym_t42_secondary.menu.stackprotect.Disabled.build.flags.stackprotect=
+ai6ym_t42_secondary.menu.stackprotect.Enabled=Enabled
+ai6ym_t42_secondary.menu.stackprotect.Enabled.build.flags.stackprotect=-fstack-protector-all
+ai6ym_t42_secondary.menu.exceptions.Disabled=Disabled
+ai6ym_t42_secondary.menu.exceptions.Disabled.build.flags.exceptions=-fno-exceptions
+ai6ym_t42_secondary.menu.exceptions.Disabled.build.flags.libstdcpp=-lstdc++
+ai6ym_t42_secondary.menu.exceptions.Enabled=Enabled
+ai6ym_t42_secondary.menu.exceptions.Enabled.build.flags.exceptions=-fexceptions
+ai6ym_t42_secondary.menu.exceptions.Enabled.build.flags.libstdcpp=-lstdc++-exc
+ai6ym_t42_secondary.menu.dbgport.Disabled=Disabled
+ai6ym_t42_secondary.menu.dbgport.Disabled.build.debug_port=
+ai6ym_t42_secondary.menu.dbgport.Serial=Serial
+ai6ym_t42_secondary.menu.dbgport.Serial.build.debug_port=-DDEBUG_RP2040_PORT=Serial
+ai6ym_t42_secondary.menu.dbgport.Serial1=Serial1
+ai6ym_t42_secondary.menu.dbgport.Serial1.build.debug_port=-DDEBUG_RP2040_PORT=Serial1
+ai6ym_t42_secondary.menu.dbgport.Serial2=Serial2
+ai6ym_t42_secondary.menu.dbgport.Serial2.build.debug_port=-DDEBUG_RP2040_PORT=Serial2
+ai6ym_t42_secondary.menu.dbgport.SerialSemi=SerialSemi
+ai6ym_t42_secondary.menu.dbgport.SerialSemi.build.debug_port=-DDEBUG_RP2040_PORT=SerialSemi
+ai6ym_t42_secondary.menu.dbglvl.None=None
+ai6ym_t42_secondary.menu.dbglvl.None.build.debug_level=
+ai6ym_t42_secondary.menu.dbglvl.Core=Core
+ai6ym_t42_secondary.menu.dbglvl.Core.build.debug_level=-DDEBUG_RP2040_CORE
+ai6ym_t42_secondary.menu.dbglvl.SPI=SPI
+ai6ym_t42_secondary.menu.dbglvl.SPI.build.debug_level=-DDEBUG_RP2040_SPI
+ai6ym_t42_secondary.menu.dbglvl.Wire=Wire
+ai6ym_t42_secondary.menu.dbglvl.Wire.build.debug_level=-DDEBUG_RP2040_WIRE
+ai6ym_t42_secondary.menu.dbglvl.Bluetooth=Bluetooth
+ai6ym_t42_secondary.menu.dbglvl.Bluetooth.build.debug_level=-DDEBUG_RP2040_BLUETOOTH
+ai6ym_t42_secondary.menu.dbglvl.All=All
+ai6ym_t42_secondary.menu.dbglvl.All.build.debug_level=-DDEBUG_RP2040_WIRE -DDEBUG_RP2040_SPI -DDEBUG_RP2040_CORE -DDEBUG_RP2040_BLUETOOTH
+ai6ym_t42_secondary.menu.dbglvl.NDEBUG=NDEBUG
+ai6ym_t42_secondary.menu.dbglvl.NDEBUG.build.debug_level=-DNDEBUG
+ai6ym_t42_secondary.menu.usbstack.nousb=No USB
+ai6ym_t42_secondary.menu.usbstack.nousb.build.usbstack_flags=-DNO_USB -DDISABLE_USB_SERIAL "-I{runtime.platform.path}/tools/libpico"
+ai6ym_t42_secondary.menu.ipbtstack.ipv4only=IPv4 Only
+ai6ym_t42_secondary.menu.ipbtstack.ipv4only.build.libpicow=libipv4.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4only.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6=IPv4 + IPv6
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6.build.libpicow=libipv4-ipv6.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1
+ai6ym_t42_secondary.menu.ipbtstack.ipv4btcble=IPv4 + Bluetooth
+ai6ym_t42_secondary.menu.ipbtstack.ipv4btcble.build.libpicow=libipv4-bt.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4btcble.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6btcble=IPv4 + IPv6 + Bluetooth
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6btcble.build.libpicow=libipv4-ipv6-bt.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6btcble.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1
+ai6ym_t42_secondary.menu.ipbtstack.ipv4onlybig=IPv4 Only - 32K
+ai6ym_t42_secondary.menu.ipbtstack.ipv4onlybig.build.libpicow=libipv4-big.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4onlybig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6big=IPv4 + IPv6 - 32K
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6big.build.libpicow=libipv4-ipv6-big.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6big.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_secondary.menu.ipbtstack.ipv4btcblebig=IPv4 + Bluetooth - 32K
+ai6ym_t42_secondary.menu.ipbtstack.ipv4btcblebig.build.libpicow=libipv4-bt-big.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4btcblebig.build.libpicowdefs=-DLWIP_IPV6=0 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6btcblebig=IPv4 + IPv6 + Bluetooth - 32K
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicow=libipv4-ipv6-bt-big.a
+ai6ym_t42_secondary.menu.ipbtstack.ipv4ipv6btcblebig.build.libpicowdefs=-DLWIP_IPV6=1 -DLWIP_IPV4=1 -DENABLE_CLASSIC=1 -DENABLE_BLE=1 -D__LWIP_MEMMULT=2
+ai6ym_t42_secondary.menu.uploadmethod.picoprobe_cmsis_dap=Picoprobe/Debugprobe (CMSIS-DAP)
+ai6ym_t42_secondary.menu.uploadmethod.picoprobe_cmsis_dap.build.ram_length=512k
+ai6ym_t42_secondary.menu.uploadmethod.picoprobe_cmsis_dap.build.debugscript=picoprobe_cmsis_dap.tcl
+ai6ym_t42_secondary.menu.uploadmethod.picoprobe_cmsis_dap.upload.maximum_data_size=524288
+ai6ym_t42_secondary.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool=picoprobe_cmsis_dap
+ai6ym_t42_secondary.menu.uploadmethod.picoprobe_cmsis_dap.upload.tool.default=picoprobe_cmsis_dap
+
+# -----------------------------------
 # Amken BunnyBoard
 # -----------------------------------
 amken_bunny.name=Amken BunnyBoard

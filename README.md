@@ -31,6 +31,8 @@ Read the [Contributing Guide](https://github.com/earlephilhower/arduino-pico/blo
 * Adafruit Trinkey RP2040 QT
 * AI6YM PicoFox
 * AI6YM FoxSniffer
+* AI6YM T42 Mini Primary
+* AI6YM T42 Mini Secondary
 * Amken Bunny 
 * Amken Revelop 
 * Amken Revelop Plus 
