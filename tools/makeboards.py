@@ -202,7 +202,8 @@ def BuildUploadMethodMenu(name, ram):
         if f != None:
             print("%s.menu.uploadmethod.%s.upload.tool.network=%s" % (name, a, f))
 
-def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, vid, pid, pwr, boarddefine, variant, flashsize, psramsize, boot2, extra):
+def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, vid, pid, pwr, boarddefine, variant, flashsize, psramsize, boot2, extra, binary_type = "default"):
+    binary = GetBinaryConfig(binary_type)
     prettyname = vendor_name + " " + product_name
     print()
     print("# -----------------------------------")
@@ -264,7 +265,12 @@ def BuildHeader(name, chip, chaintuple, chipoptions, vendor_name, product_name, 
     print("%s.build.f_cpu=125000000" % (name))
     print("%s.build.led=" % (name))
     print("%s.build.core=rp2040" % (name))
-    print("%s.build.ldscript=memmap_default.ld" % (name))
+    if binary_type != "default":
+        print("%s.build.binary_type=%s" % (name, binary_type))
+        print("%s.build.libpico=%s" % (name, binary["libpico"]))
+        print("%s.build.pico_copy_to_ram=%s" % (name, binary["pico_copy_to_ram"]))
+        print("%s.build.pico_no_flash=%s" % (name, binary["pico_no_flash"]))
+    print("%s.build.ldscript=%s" % (name, binary["ldscript"]))
     print("%s.build.boot2=%s" % (name, boot2))
     print('%s.build.usb_manufacturer="%s"' % (name, vendor_name))
     print('%s.build.usb_product="%s"' % (name, product_name))
@@ -312,7 +318,24 @@ def BuildWifiType(name):
     print("%s.menu.espwifitype.esp_hosted=ESP Hosted" % (name))
     print("%s.menu.espwifitype.esp_hosted.build.espwifitype=-DESPHOSTSPI=SPI1" % (name))
 
-def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra = None, board_url = None):
+def GetBinaryConfig(binary_type):
+    if binary_type == "default":
+        return {
+            "ldscript": "memmap_default.ld",
+            "libpico": "libpico.a",
+            "pico_copy_to_ram": "0",
+            "pico_no_flash": "0"
+        }
+    if binary_type == "copy_to_ram":
+        return {
+            "ldscript": "memmap_copy_to_ram.ld",
+            "libpico": "libpico_copy_to_ram.a",
+            "pico_copy_to_ram": "1",
+            "pico_no_flash": "0"
+        }
+    raise Exception("Unknown binary type " + str(binary_type))
+
+def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra = None, board_url = None, binary_type = "default"):
     smallfs = [ 0, 64 * 1024, 128 * 1024, 256 * 1024, 512 * 1024 ]
     fssizelist = list(smallfs)
     for i in range(1, flashsizemb):
@@ -328,7 +351,7 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
         opts = "-march=rv32imac_zicsr_zifencei_zba_zbb_zbs_zbkb -mabi=ilp32"
     else:
         raise Exception("Unknown board type " + str(chip))
-    BuildHeader(name, chip, tup, opts, vendor_name, product_name, vid, pid, pwr, boarddefine, name, flashsizemb * 1024 * 1024, psramsize, boot2, extra)
+    BuildHeader(name, chip, tup, opts, vendor_name, product_name, vid, pid, pwr, boarddefine, name, flashsizemb * 1024 * 1024, psramsize, boot2, extra, binary_type)
     if (name == "generic") or (name == "generic_rp2350") or (name == "vccgnd_yd_rp2040"):
         smfs =  [ 0, 64 * 1024, 128 * 1024, 256 * 1024, 512 * 1024 ]
         BuildFlashMenu(name, chip, 2*1024*1024, [*smallfs, 1024 * 1024])
@@ -391,16 +414,17 @@ def MakeBoard(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine,
         BuildUploadMethodMenu(name, 256)
     else:
         BuildUploadMethodMenu(name, 512)
-    MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url)
+    MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url, binary_type)
     global pkgjson
     thisbrd = {}
     thisbrd['name'] = "%s %s" % (vendor_name, product_name)
     pkgjson['packages'][0]['platforms'][0]['boards'].append(thisbrd)
 
-def MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url):
+def MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddefine, flashsizemb, psramsize, boot2, extra, board_url, binary_type = "default"):
     # TODO FIX: Use the same expanded PID list as in BuildHeader above?
     if isinstance(pid, list):
         pid = pid[0]
+    binary = GetBinaryConfig(binary_type)
     if extra != None:
         m_extra = ' '
         for m_item in extra:
@@ -481,6 +505,10 @@ def MakeBoardJSON(name, chip, vendor_name, product_name, vid, pid, pwr, boarddef
     # add nonzero PSRAM sizes of known boards (can still be overwritten in platformio.ini)
     if (psramsize != 0) and (name != "generic_rp2350"):
         j["upload"]["psram_length"] = psramsize * 1024 * 1024
+    if binary_type != "default":
+        j["build"]["binary_type"] = binary_type
+        j["build"]["ldscript"] = binary["ldscript"]
+        j["build"]["libpico"] = binary["libpico"]
 
     jsondir = os.path.abspath(os.path.dirname(__file__)) + "/json"
     with open(jsondir + "/" + name + ".json", "w", newline='\n') as jout:
@@ -531,6 +559,7 @@ MakeBoard("adafruit_fruitjam", "rp2350", "Adafruit", "Fruit Jam RP2350", "0x239a
 
 # AI6YM
 MakeBoard("ai6ym_picofox", "rp2040", "AI6YM", "PicoFox", "0x2e8a", "0x000a", 250, "AI6YM_PICOFOX", 16, 0, "boot2_w25q080_2_padded_checksum")
+MakeBoard("ai6ym_foxsniffer", "rp2350", "AI6YM", "FoxSniffer", "0x2e8a", "0x000f", 250, "AI6YM_FOXSNIFFER", 2, 0, "none", binary_type = "copy_to_ram")
 
 # Amken
 MakeBoard("amken_bunny", "rp2040","Amken","BunnyBoard","0x2770",["0x7303"],250,"AMKEN_BB",128,0,"boot2_w25q128jvxq_4_padded_checksum","","https://www.amken3d.com")

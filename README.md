@@ -30,6 +30,7 @@ Read the [Contributing Guide](https://github.com/earlephilhower/arduino-pico/blo
 * Adafruit STEMMA Friend RP2040
 * Adafruit Trinkey RP2040 QT
 * AI6YM PicoFox
+* AI6YM FoxSniffer
 * Amken Bunny 
 * Amken Revelop 
 * Amken Revelop Plus 

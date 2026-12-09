@@ -23,6 +23,30 @@ chip = board.get("build.mcu")
 upload_protocol = env.subst("$UPLOAD_PROTOCOL") or "picotool"
 ram_size = int(board.get("upload.maximum_ram_size"))
 psram_len = int(board.get("upload.psram_length", "0"))
+binary_type = board.get("build.binary_type", "default")
+
+binary_configs = {
+    "default": {
+        "ldscript": "memmap_default.ld",
+        "libpico": "libpico.a",
+        "pico_copy_to_ram": "0",
+        "pico_no_flash": "0"
+    },
+    "copy_to_ram": {
+        "ldscript": "memmap_copy_to_ram.ld",
+        "libpico": "libpico_copy_to_ram.a",
+        "pico_copy_to_ram": "1",
+        "pico_no_flash": "0"
+    }
+}
+
+if binary_type not in binary_configs:
+    raise ValueError("Unsupported RP2 binary type %s" % binary_type)
+
+binary_config = binary_configs[binary_type]
+linkerscript_name = board.get("build.ldscript", binary_config["ldscript"])
+pico_copy_to_ram = binary_config["pico_copy_to_ram"]
+pico_no_flash = binary_config["pico_no_flash"]
 
 FRAMEWORK_DIR = platform.get_package_dir("framework-arduinopico")
 assert os.path.isdir(FRAMEWORK_DIR)
@@ -83,7 +107,12 @@ env.Replace(
 )
 
 # pico support library depends on ipv6 enable/disable
-libpico = File(os.path.join(FRAMEWORK_DIR, "lib", chip, "libpico.a"))
+libpico = File(os.path.join(
+    FRAMEWORK_DIR,
+    "lib",
+    chip,
+    board.get("build.libpico", binary_config["libpico"])
+))
 if "PIO_FRAMEWORK_ARDUINO_ENABLE_BLUETOOTH" in flatten_cppdefines:
     if "PIO_FRAMEWORK_ARDUINO_ENABLE_IPV6" in flatten_cppdefines:
         libpicow = File(os.path.join(FRAMEWORK_DIR, "lib", chip, "libipv4-ipv6-bt.a"))
@@ -167,9 +196,9 @@ elif (chip == "rp2350") or (chip == "rp2350-riscv"):
             ("PICO_32BIT", "1"),
             ("PICO_BOARD", '\\"pico2\\"'),
             ("PICO_BUILD", "1"),
-            ("PICO_COPY_TO_RAM", "0"),
+            ("PICO_COPY_TO_RAM", pico_copy_to_ram),
             ("PICO_CXX_ENABLE_EXCEPTIONS", "0"),
-            ("PICO_NO_FLASH", "0"),
+            ("PICO_NO_FLASH", pico_no_flash),
             ("PICO_NO_HARDWARE", "0"),
             ("PICO_ON_DEVICE", "1"),
             ("PICO_RP2040_USB_DEVICE_ENUMERATION_FIX", "1"),
@@ -404,29 +433,31 @@ env.Append(CPPPATH=[os.path.join(FRAMEWORK_DIR, "include")])
 # info about the filesystem is already parsed by the platform's main.py 
 # script. We can just use the info here
  
-linkerscript_cmd = env.Command(
-    os.path.join("$BUILD_DIR", "memmap_default.ld"),  # $TARGET
-    os.path.join(FRAMEWORK_DIR, "lib", chip, "memmap_default.ld"),  # $SOURCE
-    env.VerboseAction(" ".join([
-        '"$PYTHONEXE" "%s"' % os.path.join(
-            FRAMEWORK_DIR, "tools", "simplesub.py"),
-        "--input", "$SOURCE",
-        "--out", "$TARGET",
-        "--sub", "__FLASH_LENGTH__", "$PICO_FLASH_LENGTH",
-        "--sub", "__EEPROM_START__", "$PICO_EEPROM_START",
-        "--sub", "__FS_START__", "$FS_START",
-        "--sub", "__FS_END__", "$FS_END",
-        "--sub", "__RAM_LENGTH__", "%dk" % (ram_size // 1024),
-        "--sub", "__PSRAM_LENGTH__", "%d" % (psram_len)
-    ]), "Generating linkerscript $BUILD_DIR/memmap_default.ld")
-)
+framework_ldscript = os.path.join(FRAMEWORK_DIR, "lib", chip, linkerscript_name)
+if os.path.basename(linkerscript_name) == linkerscript_name and os.path.isfile(framework_ldscript):
+    linkerscript_cmd = env.Command(
+        os.path.join("$BUILD_DIR", linkerscript_name),  # $TARGET
+        framework_ldscript,  # $SOURCE
+        env.VerboseAction(" ".join([
+            '"$PYTHONEXE" "%s"' % os.path.join(
+                FRAMEWORK_DIR, "tools", "simplesub.py"),
+            "--input", "$SOURCE",
+            "--out", "$TARGET",
+            "--sub", "__FLASH_LENGTH__", "$PICO_FLASH_LENGTH",
+            "--sub", "__EEPROM_START__", "$PICO_EEPROM_START",
+            "--sub", "__FS_START__", "$FS_START",
+            "--sub", "__FS_END__", "$FS_END",
+            "--sub", "__RAM_LENGTH__", "%dk" % (ram_size // 1024),
+            "--sub", "__PSRAM_LENGTH__", "%d" % (psram_len)
+        ]), "Generating linkerscript $BUILD_DIR/%s" % linkerscript_name)
+    )
 
-# if no custom linker script is provided, we use the command that we prepared to generate one.
-if not board.get("build.ldscript", ""):
     # execute fetch filesystem info stored in env to always have that info ready
     env["__fetch_fs_size"](env)
     env.Depends("$BUILD_DIR/${PROGNAME}.elf", linkerscript_cmd)
-    env.Replace(LDSCRIPT_PATH=os.path.join("$BUILD_DIR", "memmap_default.ld"))
+    env.Replace(LDSCRIPT_PATH=os.path.join("$BUILD_DIR", linkerscript_name))
+elif board.get("build.ldscript", ""):
+    env.Replace(LDSCRIPT_PATH=linkerscript_name)
 
 libs = []
 
